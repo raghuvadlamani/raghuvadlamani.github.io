@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import IllustratedVlaFigures from '../../components/IllustratedVlaFigures.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -15,5 +16,6 @@ const { Content } = await render(post);
     <p><em>{post.data.description}</em></p>
     <time>{post.data.date.toISOString().slice(0, 10)}</time>
     <Content />
+    {['illustrated-vla', 'regression-commits'].includes(post.id) && <IllustratedVlaFigures />}
   </article>
 </Base>

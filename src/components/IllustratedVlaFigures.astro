@@ -1,0 +1,36 @@
+---
+// Interactive figures for the post "The Illustrated VLA". The markdown holds empty placeholders (div ids), this script
+// fills them. three.js is bundled from npm, loaded only for the 3D figures.
+---
+<script>
+  import '../scripts/illustrated-vla/main.js';
+</script>
+<style is:global>
+  .viz { margin: 1.75rem 0; }
+  .viz figcaption { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
+  .viz svg { display: block; width: 100%; height: auto; }
+  .viz .scroll { overflow-x: auto; }
+  .viz .scroll svg { min-width: 720px; }
+  .viz text { fill: var(--fg); font-family: inherit; }
+  .viz text.m { fill: var(--muted); }
+  .viz-node { cursor: pointer; }
+  .viz-node:focus { outline: none; }
+  .viz-node.on rect { stroke-width: 4; }
+  .viz-info { margin-top: .6rem; padding: .7rem 1rem; background: var(--th); border-radius: 8px; font-size: 1rem; line-height: 1.55; min-height: 3.2em; }
+  .viz-ctrl { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .25rem 0 .75rem; font-size: .95rem; }
+  .viz-ctrl button, .viz-ctrl select { font: inherit; font-size: .9rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+  .viz-ctrl button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .viz-ctrl input[type=range] { vertical-align: middle; width: 12rem; }
+  .viz-ctrl output { display: inline-block; min-width: 2.5em; font-variant-numeric: tabular-nums; }
+  .viz-read { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz-3d { width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: pan-y; cursor: grab; }
+  .viz-3d canvas { display: block; width: 100%; height: 100%; }
+  .viz-views { display: flex; gap: .6rem; align-items: center; margin: .5rem 0; font-size: .95rem; color: var(--muted); }
+  .viz-views img { border-radius: 6px; width: 96px; height: 96px; }
+  .strip { margin: 1.5rem 0; }
+  .strip img { display: block; width: 100%; border-radius: 6px; }
+  .strip figcaption { margin-top: .4rem; color: var(--muted); font-size: .9375rem; }
+  .credit { color: var(--muted); font-size: .875rem; }
+  pre { overflow-x: auto; padding: .9rem 1rem; border-radius: 8px; font-size: .9rem; line-height: 1.5; }
+  @media (max-width: 600px) { .viz-views img { width: 72px; height: 72px; } .viz-ctrl input[type=range] { width: 8rem; } }
+</style>
